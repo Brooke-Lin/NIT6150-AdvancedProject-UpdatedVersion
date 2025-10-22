@@ -19,10 +19,9 @@ $instructor_user_id = $instructor_user['id'];
 $instructor_name = $instructor_user['full_name'];
 $stmt->close();
 
-// Get instructor_id from instructor table in test database
+// Get instructor_id from instructor table (same DB)
 $instructor_id = null;
-$conn_test = new mysqli('localhost', 'root', '', 'book2drive');
-$inst_stmt = $conn_test->prepare("SELECT id FROM instructor WHERE name = ?");
+$inst_stmt = $conn->prepare("SELECT id FROM instructor WHERE name = ?");
 $inst_stmt->bind_param('s', $instructor_name);
 $inst_stmt->execute();
 $inst_result = $inst_stmt->get_result();
@@ -30,7 +29,6 @@ if ($inst_row = $inst_result->fetch_assoc()) {
     $instructor_id = $inst_row['id'];
 }
 $inst_stmt->close();
-$conn_test->close();
 
 // Check if instructor exists in database
 if (!$instructor_id) {
@@ -46,8 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_note'])) {
     $note_id = $_POST['note_id'];
     $note_content = $_POST['note_content'];
     $submitted_note_id = $note_id;
-    
-    $conn = new mysqli('localhost', 'root', '', 'book2drive');
     
     // Get student_id and lesson details for notification
     $info_stmt = $conn->prepare("SELECT student_id, lesson_date, lesson_time FROM practice_notes WHERE id = ?");
@@ -78,21 +74,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_note'])) {
     }
     
     $update_stmt->close();
-    $conn->close();
 }
 
 // Get all practice notes for this instructor
 $notes = [];
-$conn = new mysqli('localhost', 'root', '', 'book2drive');
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
 
 $stmt = $conn->prepare("
     SELECT pn.id, pn.lesson_id, pn.student_id, pn.lesson_date, pn.lesson_time, pn.note_content, u.full_name AS student_name
     FROM practice_notes pn
-    LEFT JOIN users_db.users u ON pn.student_id = u.id
+    LEFT JOIN users u ON pn.student_id = u.id
     INNER JOIN book_lesson bl ON pn.lesson_id = bl.id
     WHERE pn.instructor_id = ?
     ORDER BY pn.lesson_date ASC, pn.lesson_time ASC
@@ -104,7 +94,7 @@ while ($row = $result->fetch_assoc()) {
     $notes[] = $row;
 }
 $stmt->close();
-$conn->close();
+
 
 
 ?>

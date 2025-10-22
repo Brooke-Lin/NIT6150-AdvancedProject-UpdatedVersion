@@ -18,17 +18,15 @@ $user = $result->fetch_assoc();
 $user_id = $user['id'];
 $stmt->close();
 
-// Get unread notification count
+// Get unread notification count (use shared $conn)
 $unread_count = 0;
-$conn_test = new mysqli('localhost', 'root', '', 'book2drive');
-$notif_stmt = $conn_test->prepare("SELECT COUNT(*) as unread FROM notifications WHERE user_id = ? AND is_read = 0");
+$notif_stmt = $conn->prepare("SELECT COUNT(*) as unread FROM notifications WHERE user_id = ? AND is_read = 0");
 $notif_stmt->bind_param('i', $user_id);
 $notif_stmt->execute();
 $notif_result = $notif_stmt->get_result();
 $notif_row = $notif_result->fetch_assoc();
-$unread_count = $notif_row['unread'];
+$unread_count = (int)($notif_row['unread'] ?? 0);
 $notif_stmt->close();
-$conn_test->close();
 
 ?>
 

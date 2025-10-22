@@ -1,5 +1,7 @@
 <?php
 
+require_once 'config.php';
+
 session_start();
 if (!isset($_SESSION['email'])) {
     header("Location: index.php");
@@ -11,7 +13,7 @@ $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'Student';
 $user_email = $_SESSION['email'];
 
 // Get current user's ID and info from users table
-$conn = new mysqli('localhost', 'root', '', 'users_db');
+// Database connection already available via config.php as $conn
 $current_user_id = null;
 $instructor_id = null;
 
@@ -28,8 +30,7 @@ if (!$conn->connect_error) {
         
         // If instructor, get their instructor_id from instructor table
         if ($role === 'Instructor') {
-            $conn_test = new mysqli('localhost', 'root', '', 'book2drive');
-            $inst_stmt = $conn_test->prepare("SELECT id FROM instructor WHERE name = ?");
+            $inst_stmt = $conn->prepare("SELECT id FROM instructor WHERE name = ?");
             $inst_stmt->bind_param('s', $user['full_name']);
             $inst_stmt->execute();
             $inst_result = $inst_stmt->get_result();
@@ -37,11 +38,9 @@ if (!$conn->connect_error) {
                 $instructor_id = $inst_row['id'];
             }
             $inst_stmt->close();
-            $conn_test->close();
         }
     }
     $stmt->close();
-    $conn->close();
 }
 
 // Handle lesson cancellation
@@ -60,9 +59,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_lesson'])) {
     $hours_until_lesson = ($lesson_timestamp - $current_timestamp) / 3600;
 
     if ($hours_until_lesson > 24) {
-    $conn = new mysqli('localhost', 'root', '', 'book2drive');
         // Get lesson details before deleting
-        $info_stmt = $conn->prepare("SELECT bl.lesson_date, bl.lesson_time, bl.user_id, bl.instructor_id, u.full_name as student_name, i.name as instructor_name FROM book_lesson bl LEFT JOIN users_db.users u ON bl.user_id = u.id LEFT JOIN instructor i ON bl.instructor_id = i.id WHERE bl.id = ?");
+        $info_stmt = $conn->prepare("SELECT bl.lesson_date, bl.lesson_time, bl.user_id, bl.instructor_id, u.full_name as student_name, i.name as instructor_name FROM book_lesson bl LEFT JOIN users u ON bl.user_id = u.id LEFT JOIN instructor i ON bl.instructor_id = i.id WHERE bl.id = ?");
         $info_stmt->bind_param('i', $lesson_id);
         $info_stmt->execute();
         $info_result = $info_stmt->get_result();
@@ -86,8 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_lesson'])) {
                 $instructor_user_id = $current_user_id;
             } else {
                 // If student, get instructor's user_id by email (from instructor table)
-                $conn_users = new mysqli('localhost', 'root', '', 'users_db');
-                $stmt_inst = $conn_users->prepare("SELECT id FROM users WHERE full_name = ?");
+                $stmt_inst = $conn->prepare("SELECT id FROM users WHERE full_name = ?");
                 $stmt_inst->bind_param('s', $lesson_info['instructor_name']);
                 $stmt_inst->execute();
                 $result_inst = $stmt_inst->get_result();
@@ -95,7 +92,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_lesson'])) {
                     $instructor_user_id = $inst_user['id'];
                 }
                 $stmt_inst->close();
-                $conn_users->close();
             }
 
             // Notify the other party and self
@@ -133,7 +129,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_lesson'])) {
         }
 
         $delete_stmt->close();
-        $conn->close();
     } else {
         $cancel_error = "Cannot cancel lessons within 24 hours of the scheduled time.";
     }
@@ -141,7 +136,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_lesson'])) {
 
 // Fetch lessons based on role
 $lessons = [];
-$conn = new mysqli('localhost', 'root', '', 'book2drive');
 
 if (!$conn->connect_error && $current_user_id) {
     if ($role === 'Instructor' && $instructor_id) {
@@ -149,7 +143,7 @@ if (!$conn->connect_error && $current_user_id) {
         $stmt = $conn->prepare("
             SELECT bl.id, bl.lesson_date, bl.lesson_time, bl.user_id, u.full_name AS student_name
             FROM book_lesson bl
-            LEFT JOIN users_db.users u ON bl.user_id = u.id
+            LEFT JOIN users u ON bl.user_id = u.id
             WHERE bl.instructor_id = ?
             ORDER BY bl.lesson_date ASC, bl.lesson_time ASC
         ");
@@ -175,8 +169,6 @@ if (!$conn->connect_error && $current_user_id) {
 
     $stmt->close();
 }
-
-$conn->close();
 ?>
 
 <!DOCTYPE html>

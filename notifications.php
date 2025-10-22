@@ -1,5 +1,7 @@
 <?php
 
+require_once 'config.php';
+
 session_start();
 if(!isset($_SESSION['email'])){
     header("Location: index.php");
@@ -8,8 +10,8 @@ if(!isset($_SESSION['email'])){
 
 // Get user info
 $user_email = $_SESSION['email'];
-$conn_users = new mysqli('localhost', 'root', '', 'users_db');
-$stmt = $conn_users->prepare("SELECT id, role FROM users WHERE email = ?");
+// Database connection already available via config.php as $conn
+$stmt = $conn->prepare("SELECT id, role FROM users WHERE email = ?");
 $stmt->bind_param('s', $user_email);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -17,34 +19,31 @@ $user = $result->fetch_assoc();
 $user_id = $user['id'];
 $role = $user['role'];
 $stmt->close();
-$conn_users->close();
 
 // Handle marking notification as read
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mark_read'])) {
     $notification_id = $_POST['notification_id'];
-    $conn_test = new mysqli('localhost', 'root', '', 'book2drive');
-    $update_stmt = $conn_test->prepare("UPDATE notifications SET is_read = 1 WHERE id = ? AND user_id = ?");
+    // Database connection already available via config.php as $conn
+    $update_stmt = $conn->prepare("UPDATE notifications SET is_read = 1 WHERE id = ? AND user_id = ?");
     $update_stmt->bind_param('ii', $notification_id, $user_id);
     $update_stmt->execute();
     $update_stmt->close();
-    $conn_test->close();
 }
 
 // Handle deleting notification
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_notification'])) {
     $notification_id = $_POST['notification_id'];
-    $conn_test = new mysqli('localhost', 'root', '', 'book2drive');
-    $delete_stmt = $conn_test->prepare("DELETE FROM notifications WHERE id = ? AND user_id = ?");
+    // Database connection already available via config.php as $conn
+    $delete_stmt = $conn->prepare("DELETE FROM notifications WHERE id = ? AND user_id = ?");
     $delete_stmt->bind_param('ii', $notification_id, $user_id);
     $delete_stmt->execute();
     $delete_stmt->close();
-    $conn_test->close();
 }
 
 // Get all notifications for this user
 $notifications = [];
-$conn_test = new mysqli('localhost', 'root', '', 'book2drive');
-$notif_stmt = $conn_test->prepare("SELECT id, message, type, is_read, created_at FROM notifications WHERE user_id = ? ORDER BY created_at DESC");
+// Database connection already available via config.php as $conn
+$notif_stmt = $conn->prepare("SELECT id, message, type, is_read, created_at FROM notifications WHERE user_id = ? ORDER BY created_at DESC");
 $notif_stmt->bind_param('i', $user_id);
 $notif_stmt->execute();
 $notif_result = $notif_stmt->get_result();
@@ -52,7 +51,6 @@ while ($row = $notif_result->fetch_assoc()) {
     $notifications[] = $row;
 }
 $notif_stmt->close();
-$conn_test->close();
 
 // Count unread notifications
 $unread_count = 0;

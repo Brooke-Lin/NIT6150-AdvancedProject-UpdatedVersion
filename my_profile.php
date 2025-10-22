@@ -21,14 +21,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt = $conn->prepare("UPDATE users SET full_name=?, phone_number=?, date_of_birth=?, license_type=? WHERE id=?");
     $stmt->bind_param('ssssi', $full_name, $phone_number, $date_of_birth, $license_type, $user_id);
     if ($stmt->execute()) {
-        // Add notification for profile update
-    $conn_test = new mysqli('localhost', 'root', '', 'book2drive');
+        // Add notification for profile update (use shared $conn)
         $notification_message = "Your profile has been updated successfully.";
-        $notif_stmt = $conn_test->prepare("INSERT INTO notifications (user_id, message, type) VALUES (?, ?, 'profile_update')");
+        $notif_stmt = $conn->prepare("INSERT INTO notifications (user_id, message, type) VALUES (?, ?, 'profile_update')");
         $notif_stmt->bind_param('is', $user_id, $notification_message);
         $notif_stmt->execute();
         $notif_stmt->close();
-        $conn_test->close();
         
         $success = 'Profile updated successfully!';
         $_SESSION['name'] = $full_name;
@@ -72,7 +70,7 @@ $stmt->close();
                         <input type="text" name="phone_number" value="<?php echo htmlspecialchars($phone_number); ?>" required>
                         <label>Date of Birth</label>
                         <input type="date" name="date_of_birth" value="<?php echo htmlspecialchars($date_of_birth); ?>" required>
-                        <label>Email (cannot change)</label>
+                        <label>Email</label>
                         <input type="email" value="<?php echo htmlspecialchars($email); ?>" disabled>
                         <label>License Type</label>
                         <select name="license_type" required>

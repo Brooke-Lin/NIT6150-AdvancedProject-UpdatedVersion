@@ -1,5 +1,6 @@
 <?php
 
+require_once 'config.php';
 
 session_start();
 if(!isset($_SESSION['email'])){
@@ -12,30 +13,24 @@ $booking_message = '';
 $message_type = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['date'], $_POST['time'], $_POST['preferred_instructor']) && !empty($_POST['time'])) {
-    // Connect to database
-    $conn = new mysqli('localhost', 'root', '', 'book2drive');
-    if ($conn->connect_error) {
-        die('Database connection failed: ' . $conn->connect_error);
-    }
+    // Using shared DB connection from config.php ($conn)
 
-    // Get user info from database
+    // Get user info from database (users table resides in the same DB)
     $user_email = $_SESSION['email'];
-    $conn_users = new mysqli('localhost', 'root', '', 'users_db');
-    $stmt_user = $conn_users->prepare("SELECT id FROM users WHERE email = ?");
+    $stmt_user = $conn->prepare("SELECT id FROM users WHERE email = ?");
     $stmt_user->bind_param('s', $user_email);
     $stmt_user->execute();
     $result_user = $stmt_user->get_result();
     $user = $result_user->fetch_assoc();
     $user_id = $user['id'];
     $stmt_user->close();
-    $conn_users->close();
     
     $instructor_name = $conn->real_escape_string($_POST['preferred_instructor']);
     $lesson_date = $_POST['date'];
     $lesson_time = $_POST['time'];
     $status = 'pending';
 
-    // Get instructor_id (simple way)
+    // Get instructor_id (simple map by name)
     $instructor_id = 1;
     if ($instructor_name === 'Jack Morrison') $instructor_id = 2;
     if ($instructor_name === 'Gabby Kanizay') $instructor_id = 3;
@@ -74,9 +69,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['date'], $_POST['time'
             $notif_stmt->close();
 
             // Add notification for instructor
-            // Get instructor's user_id from users_db
-            $conn_users = new mysqli('localhost', 'root', '', 'users_db');
-            $stmt_inst = $conn_users->prepare("SELECT id FROM users WHERE full_name = ?");
+            // Get instructor's user_id from users table
+            $stmt_inst = $conn->prepare("SELECT id FROM users WHERE full_name = ?");
             $stmt_inst->bind_param('s', $instructor_name);
             $stmt_inst->execute();
             $result_inst = $stmt_inst->get_result();
@@ -89,7 +83,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['date'], $_POST['time'
                 $notif_stmt2->close();
             }
             $stmt_inst->close();
-            $conn_users->close();
             
             $booking_message = 'Booking successful!';
             $message_type = 'success';
@@ -101,7 +94,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['date'], $_POST['time'
     }
     
     $check_stmt->close();
-    $conn->close();
 }
 
 // Ensure $role is defined for the Back button logic
@@ -150,7 +142,6 @@ $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'Student';
                     // Get booked times for selected instructor and date
                     $booked_times = [];
                     if ($instructor_id && $selected_date) {
-                        $conn = new mysqli('localhost', 'root', '', 'book2drive');
                         if (!$conn->connect_error) {
                             $stmt = $conn->prepare("SELECT lesson_time FROM book_lesson WHERE instructor_id = ? AND lesson_date = ? AND (status IS NULL OR LOWER(status) <> 'canceled')");
                             $stmt->bind_param('is', $instructor_id, $selected_date);
@@ -162,7 +153,6 @@ $role = isset($_SESSION['role']) ? $_SESSION['role'] : 'Student';
                                 $booked_times[] = $time;
                             }
                             $stmt->close();
-                            $conn->close();
                         }
                     }
                     

@@ -1,5 +1,6 @@
 <?php
 
+require_once 'config.php';
 
 session_start();
 if (!isset($_SESSION['email']) || $_SESSION['role'] !== 'Student') {
@@ -9,15 +10,14 @@ if (!isset($_SESSION['email']) || $_SESSION['role'] !== 'Student') {
 
 // Get student info
 $student_email = $_SESSION['email'];
-$conn_users = new mysqli('localhost', 'root', '', 'users_db');
-$stmt = $conn_users->prepare("SELECT id FROM users WHERE email = ?");
+// Database connection already available via config.php as $conn
+$stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
 $stmt->bind_param('s', $student_email);
 $stmt->execute();
 $result = $stmt->get_result();
 $student_user = $result->fetch_assoc();
 $student_id = $student_user['id'];
 $stmt->close();
-$conn_users->close();
 
 // Handle note deletion
 $deleted_note_id = null;
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_note'])) {
     $lesson_id = $_POST['lesson_id'];
     $deleted_note_id = $note_id;
     
-    $conn = new mysqli('localhost', 'root', '', 'book2drive');
+    // Database connection already available via config.php as $conn
     
     // Get note details before deleting
     $info_stmt = $conn->prepare("SELECT lesson_date, lesson_time, instructor_id FROM practice_notes WHERE id = ?");
@@ -60,14 +60,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_note'])) {
     } else {
         $delete_error = "Error removing note.";
     }
-    
     $delete_note_stmt->close();
-    $conn->close();
 }
 
 // Get all practice notes for this student
 $notes = [];
-$conn = new mysqli('localhost', 'root', '', 'book2drive');
+// Database connection already available via config.php as $conn
 $stmt = $conn->prepare("
     SELECT pn.id, pn.lesson_id, pn.lesson_date, pn.lesson_time, pn.note_content, i.name AS instructor_name
     FROM practice_notes pn
@@ -82,7 +80,7 @@ while ($row = $result->fetch_assoc()) {
     $notes[] = $row;
 }
 $stmt->close();
-$conn->close();
+
 ?>
 
 
