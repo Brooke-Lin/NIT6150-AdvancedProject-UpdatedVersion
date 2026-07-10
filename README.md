@@ -57,9 +57,7 @@ Current Version:
 * practice_notes: Instructor notes for student lessons
 
 
-**Live Demo Link**
--
-https://book2drive.gt.tc/
+
 
 **Project Motivation**
 -
