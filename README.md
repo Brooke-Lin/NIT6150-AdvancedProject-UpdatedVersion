@@ -1,13 +1,14 @@
-**NIT6150 - UpdatedVersion - AdvancedProject: Book2Drive App**
+**Book 2 Drive**
 -
-A comprehensive, full-stack web application for driving schools to efficiently organize student and instructor information, manage lesson bookings, and track practice notes.
+Book 2 Drive is a full-stack booking management system for a driving school. It lets students and instructors manage lesson bookings, practice notes, profiles, and notifications through a PHP and MySQL backend.
 
 **Overview**
 -
-Book2Drive is an advanced web-based booking management system designed for No Yelling Driving School. 
-This project is an evolution of my previous university work, which was a static HTML/CSS/JS prototype. 
-Based on feedback after my final presentation, I improved the system by adding a backend database and PHP code, enabling persistent data storage, 
-user authentication, and a more robust, professional solution for real-world use.
+This project started as a simple prototype and later grew into a personal full-stack web application. I have a strong interest in frontend development, and I also wanted to build my backend skills, so I looked for a real local business problem that I could model in a practical way.
+
+While researching local driving schools online, I found "No Yelling Driving School" and read public Google reviews that highlighted communication issues. In particular, some students mentioned that their messages were not answered or that they did not receive lesson cancellation notifications in time. That made me think about how a clearer digital system could improve the overall experience for both students and instructors.
+
+To explore that idea, I designed and developed Book 2 Drive as a prototype mobile-friendly application using HTML, CSS, and JavaScript for the interface, with PHP and MySQL for the backend. The project demonstrates how a more reliable notification and booking system could help reduce missed messages, improve cancellation communication, and provide a better user experience.
 
 **Key improvements from previous version**
 -
@@ -18,49 +19,67 @@ Previous Version:
 
 Current Version:
 * Full-stack application with PHP backend
-* MySQL database integration via phpMyAdmin
-* User authentication (register/login) and session management
-* Role-based access (Student & Instructor dashboards)
-* Dynamic data management for students, instructors, and bookings
-* Real-time notifications and practice notes
-* Responsive, mobile-friendly UI
-* Deployed on InfinityFree for public demo
+* MySQL database integration through phpMyAdmin
+* User authentication and session management
+* Role-based access for students and instructors
+* Dynamic booking, lesson, notification, and practice note management
+* Mobile-friendly interface designed for a clean user experience
 
 **Features**
 -
-* Both students and instructors can register accounts using their personal email addresses.
-* The homepage displays a red notification badge at the top right of the notification button, indicating the number of unread messages for the user.
-* Students can book lessons with their preferred instructor; the time selection field displays each instructor’s available times.
-* Once a lesson is successfully booked, the lesson details are displayed on both the student’s and instructor’s "My Lessons" pages.
-* Both students and instructors have the ability to cancel lessons, provided the cancellation occurs at least 24 hours before the scheduled lesson time.
-* After a lesson is completed, instructors can write and submit practice notes for their students.
-* Once a practice note is submitted by the instructor, the student will receive the note in their "Practice Notes" page.
-* Both students and instructors can update their personal information, including name, phone number, and license type via their profile page.
-* For every key action (booking a lesson, canceling a lesson, submitting or deleting a practice note, updating profile information, etc.), a notification message is sent to both the student’s and instructor’s notification pages.
-* In the notification page, both students and instructors can delete messages or mark them as read.
-* All user information, notes, lessons, and notifications are securely stored in the backend database using phpMyAdmin.
+* Students and instructors can register using their personal email addresses.
+* The homepage includes a notification badge that shows unread messages.
+* Students can book lessons with available instructors and time slots.
+* Booked lessons appear in both the student and instructor lesson pages.
+* Lessons can be cancelled before the 24-hour cutoff.
+* Instructors can write practice notes after a lesson.
+* Students can view submitted practice notes in their account.
+* Users can update profile information such as name, phone number, and license type.
+* Notifications are created for key actions such as bookings, cancellations, profile updates, and practice note changes.
+* Users can mark notifications as read or delete them.
+* All records are stored in the MySQL database through phpMyAdmin.
 
 
 **Built With**
 -
 * Frontend: HTML, CSS , JavaScript
-* Backend: PHP, MySQL, phpMyAdmin
-* Hosting: InfinityFree (free PHP/MySQL hosting)
+* Backend: PHP, MySQL
+* Database Management: phpMyAdmin
 
 
 **Database Structure**
 -
-* users: User accounts and profile information
-* instructor: Instructor details and contact information
-* book_lesson: Lesson booking records
-* notifications: User notification system
-* practice_notes: Instructor notes for student lessons
+* `users`: User accounts and profile information
+* `instructor`: Instructor details and contact information
+* `book_lesson`: Lesson booking records
+* `notifications`: User notification system
+* `practice_notes`: Instructor notes for student lessons
 
 
+**Application Pages**
+-
+* `index.php` - Home page
+* `login_register.php` - Login and registration page
+* `student_page.php` - Student dashboard
+* `instructor_page.php` - Instructor dashboard
+* `book_lesson.php` - Lesson booking page
+* `my_lesson.php` - My lessons page
+* `student_practice_notes.php` - Student practice notes page
+* `instructor_practice_notes.php` - Instructor practice notes page
+* `my_profile.php` - Profile page
+* `notifications.php` - Notifications page
+* `logout.php` - Logout handler
 
 
 **Project Motivation**
 -
-"After graduating, I wanted to make this project more complete and learn backend/database skills. 
-This version demonstrates my ability to build a real-world, full-stack web application with authentication, 
-data management, and a professional user experience."
+"I built Book 2Drive to combine my frontend and backend interests into one practical project. I used a local driving school scenario to identify a real communication problem, then designed a mobile-friendly booking prototype that demonstrates how improved notifications and lesson management could create a better user experience."
+
+
+
+
+
+
+
+
+
