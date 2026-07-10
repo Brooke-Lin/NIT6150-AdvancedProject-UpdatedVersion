@@ -14,7 +14,7 @@ To explore that idea, I designed and developed Book 2 Drive as a prototype mobil
 -
 ### Entity Relationship Diagram (ERD)
 
-![Book 2 Drive ERD](Book_2_Drive - ERD.png)
+![Book 2 Drive ERD](Book_2_Drive%20-%20ERD.png)
 
 **Key improvements from previous version**
 -
