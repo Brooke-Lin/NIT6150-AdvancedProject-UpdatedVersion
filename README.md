@@ -10,6 +10,12 @@ While researching local driving schools online, I found "No Yelling Driving Scho
 
 To explore that idea, I designed and developed Book 2 Drive as a prototype mobile-friendly application using HTML, CSS, and JavaScript for the interface, with PHP and MySQL for the backend. The project demonstrates how a more reliable notification and booking system could help reduce missed messages, improve cancellation communication, and provide a better user experience.
 
+## Database Schema
+-
+### Entity Relationship Diagram (ERD)
+
+![Book 2 Drive ERD](Book_2_Drive - ERD.png)
+
 **Key improvements from previous version**
 -
 Previous Version:
