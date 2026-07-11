@@ -1,18 +1,30 @@
 **Book 2 Drive**
 -
-Book 2 Drive is a full-stack booking management system for a driving school. It lets students and instructors manage lesson bookings, practice notes, profiles, and notifications through a PHP and MySQL backend.
+Book 2 Drive is a full-stack booking management system for a driving school. It lets students and instructors manage lesson bookings, practice notes, profiles, and notifications through a PHP and MySQL web application.
 
 **Overview**
 -
-This project started as a simple prototype and later grew into a personal full-stack web application. I have a strong interest in frontend development, and I also wanted to build my backend skills, so I looked for a real local business problem that I could model in a practical way.
+This project started as a simple prototype and later grew into a personal full-stack web application. I have a strong interest in frontend development, and I also wanted to build my backend skills, so I used this project to combine both areas in one system.
 
-While researching local driving schools online, I found "No Yelling Driving School" and read public Google reviews that highlighted communication issues. In particular, some students mentioned that their messages were not answered or that they did not receive lesson cancellation notifications in time. That made me think about how a clearer digital system could improve the overall experience for both students and instructors.
+While researching local driving schools online, I found "No Yelling Driving School" and read public Google reviews that highlighted communication issues. In particular, some students mentioned that they could not easily track messages, lesson notes, or profile updates in one place.
 
-To explore that idea, I designed and developed Book 2 Drive as a prototype mobile-friendly application using HTML, CSS, and JavaScript for the interface, with PHP and MySQL for the backend. The project demonstrates how a more reliable notification and booking system could help reduce missed messages, improve cancellation communication, and provide a better user experience.
+To explore that idea, I designed and developed Book 2 Drive as a prototype mobile-friendly application using HTML, CSS, and JavaScript for the interface, with PHP and MySQL for the backend. The project focuses on clear communication between students and instructors through booking records, notifications, and practice note tracking.
 
 ## Database Schema
 ### Entity Relationship Diagram (ERD)
 ![Book 2 Drive ERD](Book_2_Drive%20-%20ERD.png)
+
+## Demo
+
+Live demo is not available for this PHP project at the moment.
+
+## Workflow Diagrams
+
+### Student Workflow
+![Student Workflow](student_workflow.png)
+
+### Instructor Workflow
+![Instructor Workflow](instructor_workflow.png)
 
 **Key improvements from previous version**
 -
@@ -77,13 +89,4 @@ Current Version:
 
 **Project Motivation**
 -
-"I built Book 2Drive to combine my frontend and backend interests into one practical project. I used a local driving school scenario to identify a real communication problem, then designed a mobile-friendly booking prototype that demonstrates how improved notifications and lesson management could create a better user experience."
-
-
-
-
-
-
-
-
-
+"I built Book 2Drive to combine my frontend and backend interests into one practical project. I used a local driving school scenario to identify a real communication problem, then designed a mobile-friendly system where students and instructors can manage bookings, notes, and updates more clearly."
